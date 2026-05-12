@@ -50,6 +50,7 @@ npm install
 ```bash
 EXPO_PUBLIC_SUPABASE_URL=
 EXPO_PUBLIC_SUPABASE_ANON_KEY=
+# ou EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
 3. Inicia o projeto:
@@ -75,6 +76,26 @@ Boas praticas:
 - Confirmacao de email ligada
 - Rotacao de anon/service keys
 - Auditoria e logs de auth ativos
+
+## Setup Supabase
+
+1. Cria um projeto no Supabase Dashboard.
+2. Em `Connect` ou `Settings > API`, copia:
+   - `Project URL`
+   - `Publishable key` ou `anon key`
+3. Preenche o `.env`.
+4. No SQL Editor do Supabase, executa [supabase/schema.sql](C:/Users/Andre%20Guimaraes/Desktop/APP/supabase/schema.sql).
+5. Em `Authentication > Providers`, deixa `Email` ativo.
+6. Em `Authentication > URL Configuration`, configura:
+   - `Site URL`: para web local, algo como `http://localhost:8082`
+   - Redirect URLs adicionais conforme precisares depois
+7. Para promover um utilizador a admin, executa [supabase/admin-user.sql](C:/Users/Andre%20Guimaraes/Desktop/APP/supabase/admin-user.sql) depois de esse utilizador já existir no Auth.
+
+Depois disso, cada novo utilizador criado no Auth ganha automaticamente:
+
+- `profile`
+- `Conta Principal`
+- categorias base
 
 ## Seguranca
 
